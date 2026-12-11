@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen text-[#f1f3f4]">
+    <main
+      class="relative mx-auto flex h-[100dvh] w-full max-w-[480px] flex-col bg-[#0b1316] shadow-2xl"
+      aria-label=""
+    >
+      <header
+        class="z-10 flex h-[58px] shrink-0 items-center gap-3 border-b border-[#20292d] bg-[#0b1014] px-4"
+      >
+        <button class="shrink-0" aria-label="Go back" type="button">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M19 12H5m7-7-7 7 7 7" />
+          </svg>
+        </button>
+        <div
+          class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#202b2f] text-sm"
+          aria-label="Ali"
+        >
+          <span aria-hidden="true">ع</span>
+          <img
+            src="./ali.png"
+            alt=""
+            class="absolute inset-0 h-full w-full object-fill"
+            onerror="this.hidden = true"
+          />
+        </div>
+        <h1 class="min-w-0 flex-1 text-[19px] leading-none">علي</h1>
+        <button type="button" aria-label="Video call" class="p-1">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="15" height="14" rx="1" />
+            <path d="m18 10 4-3v10l-4-3" />
+          </svg>
+        </button>
+        <button type="button" aria-label="Voice call" class="p-1">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L9.1 11a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9Z"
+            />
+          </svg>
+        </button>
+        <button type="button" aria-label="More options" class="p-1">
+          <svg
+            width="20"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="5" r="1.7" />
+            <circle cx="12" cy="12" r="1.7" />
+            <circle cx="12" cy="19" r="1.7" />
+          </svg>
+        </button>
+      </header>
+
+      <section
+        id="chat"
+        class="chat-wallpaper chat-scroll flex min-h-0 flex-1 flex-col overflow-y-auto"
+        aria-label="Messages"
+      >
+        <div
+          class="mx-auto my-3 w-[78%] rounded-lg bg-[#111a1e] px-3 py-1 text-center text-[14px] leading-[1.12] text-[#ffcf7b] shadow-sm"
+        >
+          <span aria-hidden="true">▣</span> Messages and calls are end-to-end
+          encrypted. Only people in this chat can read, listen to, or share
+          them. Learn more
+        </div>
+
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+          <symbol id="tick" viewBox="0 0 16 11">
+            <path
+              d="M1.2 6.1 4.3 9.2 11 1.4M6.1 7.9l1.3 1.3 7.4-7.8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </symbol>
+        </svg>
+
+        <div id="messages" class="msgs" aria-live="polite"></div>
+      </section>
+
+      <!-- =============================================== -->
+      <!-- =============================================== -->
+      <!-- =============================================== -->
+
+      <div class="chat-wallpaper flex shrink-0 justify-end px-3 pt-1">
+        <button
+          id="sender-switch"
+          type="button"
+          aria-pressed="false"
+          class="rounded-full bg-[#202b2f] px-3 py-1 text-xs font-medium text-[#d5dedc]"
+        >
+          Switch sender · You
+        </button>
+      </div>
+
+      <!-- =============================================== -->
+      <!-- =============================================== -->
+      <!-- =============================================== -->
+
+      <form
+        id="composer"
+        class="chat-wallpaper z-10 flex shrink-0 items-center gap-2 px-2 pb-2 pt-1"
+      >
+        <div
+          class="flex h-12 min-w-0 flex-1 items-center gap-3 rounded-full bg-[#202b2f] px-3 text-[#89969a]"
+        >
+          <button type="button" aria-label="Emoji" class="shrink-0">
+            <svg
+              width="23"
+              height="23"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+              <path d="M9 9h.01M15 9h.01" stroke-width="3" />
+            </svg>
+          </button>
+          <label for="message" class="sr-only">Message</label>
+          <input
+            id="message"
+            class="composer-input min-w-0 flex-1 bg-transparent text-[19px] text-[#eef2f1] outline-none"
+            placeholder="Message"
+            autocomplete="off"
+          />
+          <button type="button" aria-label="Attach file" class="shrink-0">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M21 11.5 12.5 20a5 5 0 0 1-7-7L14 4.5a3 3 0 0 1 4.2 4.2l-8.5 8.5a1 1 0 0 1-1.4-1.4l7.8-7.8"
+              />
+            </svg>
+          </button>
+          <button type="button" aria-label="Camera" class="shrink-0">
+            <svg
+              width="23"
+              height="23"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 7h4l2-2h6l2 2h4v12H3z" />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
+          </button>
+        </div>
+        <button
+          id="send"
+          type="submit"
+          aria-label="Send message"
+          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#20c875] text-[#0b2018]"
+        >
+          <svg
+            id="send-icon"
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="9" y="3" width="6" height="12" rx="3" />
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6" />
+          </svg>
+        </button>
+      </form>
+    </main>
+    <script>
+      const STORAGE_KEY = "whatsapp-chat:v1";
+      const DEFAULT_MESSAGES = [
+        {
+          dir: "out",
+          text: "ابعتلي صورة السكينه الي انتا كلمتني عليها",
+          time: "3:19 PM",
+        },
+        { dir: "in", image: "./sek.jpeg", time: "3:20 PM" },
+        { dir: "out", text: "بس الف ونص كتير عليها يسطا", time: "3:20 PM" },
+        { dir: "in", text: "امال كام", time: "3:21 PM" },
+        { dir: "in", text: "اسأل كده عليها وشوف بكام", time: "3:21 PM" },
+        { dir: "out", text: "خلصا", time: "3:22 PM" },
+        {
+          dir: "out",
+          text: "بقولك اي انا سألتلك اخ ليا بيفهم فيهم",
+          time: "3:24 PM",
+        },
+        {
+          dir: "out",
+          text: "وقالي تعملها من ١٠٠٠ لي ١٥٠٠ لو جديده لو انتا راضي هو هيخلص فيها ",
+          time: "3:24 PM",
+        },
+        { dir: "in", text: "لا بس الف قليل قولو على ١٢٠٠ ", time: "3:26 PM" },
+        { dir: "out", text: "مفرقتش يسطا المتين دي", time: "3:27 PM" },
+        {
+          dir: "in",
+          text: "قولو طيب بس الاول وشوف هيقولك اي",
+          time: "3:28 PM",
+        },
+        {
+          dir: "out",
+          text: "بقولك اي هو الراجل معهوش غير الف",
+          time: "5:20 PM",
+        },
+        { dir: "in", text: "ماشي خلاص", time: "5:24 PM" },
+        {
+          dir: "out",
+          text: "بقولك اي يسطا هينفع ننزل نتقابل دلوقتي",
+          time: "7:36 PM",
+        },
+      ];
+
+      const form = document.getElementById("composer");
+      const input = document.getElementById("message");
+      const messages = document.getElementById("messages");
+      const chat = document.getElementById("chat");
+      const senderSwitch = document.getElementById("sender-switch");
+
+      /* ---------- localStorage (safe wrappers) ---------- */
+      function load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          const data = JSON.parse(raw);
+          return Array.isArray(data.messages) ? data : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({ messages: state, sendingAsAli }),
+          );
+        } catch {}
+      }
+
+      const saved = load();
+      const state = saved ? saved.messages : DEFAULT_MESSAGES.slice();
+      let sendingAsAli = saved ? !!saved.sendingAsAli : false;
+
+      /* ---------- rendering ---------- */
+      const TICK = '<svg class="tick"><use href="#tick"></use></svg>';
+      const FORWARD_ICON =
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7M21 12h-8a8 8 0 0 0-8 8v-1"/></svg>';
+
+      function metaEl(time, withTick) {
+        const meta = document.createElement("span");
+        meta.className = "msg-meta";
+        meta.dir = "ltr";
+        const t = document.createElement("span");
+        t.textContent = time;
+        meta.append(t);
+        if (withTick) meta.insertAdjacentHTML("beforeend", TICK);
+        return meta;
+      }
+
+      function buildMessage(m, startsGroup) {
+        const first = startsGroup ? " first" : "";
+        if (m.image) {
+          const row = document.createElement("div");
+          row.className = "media-row" + first;
+          row.dataset.dir = m.dir;
+          const bubble = document.createElement("div");
+          bubble.className = `msg ${m.dir} media${first}`;
+          const wrap = document.createElement("div");
+          wrap.className = "media-wrap";
+          const img = document.createElement("img");
+          img.src = m.image;
+          img.alt = "Image shared in the conversation";
+          const fallback = document.createElement("div");
+          fallback.className = "img-fallback";
+          fallback.hidden = true;
+          fallback.textContent = "Image unavailable";
+          img.onerror = () => {
+            img.hidden = true;
+            fallback.hidden = false;
+          };
+          wrap.append(img, fallback, metaEl(m.time, m.dir === "out"));
+          bubble.append(wrap);
+          row.append(bubble);
+          if (m.dir === "in") {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "forward-btn";
+            btn.setAttribute("aria-label", "Forward image");
+            btn.innerHTML = FORWARD_ICON;
+            row.append(btn);
+          }
+          return row;
+        }
+
+        const bubble = document.createElement("div");
+        bubble.className = `msg ${m.dir}${first}`;
+        bubble.dataset.dir = m.dir;
+        const content = document.createElement("span");
+        content.className = "msg-text";
+        content.dir = "auto";
+        content.textContent = m.text;
+        bubble.append(content, metaEl(m.time, m.dir === "out"));
+        return bubble;
+      }
+
+      function append(m) {
+        const last = messages.lastElementChild;
+        messages.appendChild(
+          buildMessage(m, !last || last.dataset.dir !== m.dir),
+        );
+      }
+
+      function updateSwitch() {
+        senderSwitch.setAttribute("aria-pressed", String(sendingAsAli));
+        senderSwitch.textContent = sendingAsAli
+          ? "Switch sender · علي"
+          : "Switch sender · You";
+      }
+
+      state.forEach(append);
+      updateSwitch();
+      chat.scrollTop = chat.scrollHeight;
+      if (!saved) save();
+
+      /* ---------- events ---------- */
+      senderSwitch.addEventListener("click", () => {
+        sendingAsAli = !sendingAsAli;
+        updateSwitch();
+        save();
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        const m = {
+          dir: sendingAsAli ? "in" : "out",
+          text,
+          time: new Intl.DateTimeFormat("en", {
+            hour: "numeric",
+            minute: "2-digit",
+          }).format(new Date()),
+        };
+        state.push(m);
+        append(m);
+        save();
+        input.value = "";
+        chat.scrollTop = chat.scrollHeight;
+      });
+
+      input.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Enter" &&
+          (event.isComposing || event.keyCode === 229)
+        )
+          event.preventDefault();
+      });
+    </script>
+  </body>
+</html>
